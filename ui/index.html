@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZarafeMarket API Viewer</title>
+  <link rel="stylesheet" href="/ui/styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <h1>ZarafeMarket API Viewer</h1>
+    <nav>
+      <a href="/v1/">Backend dashboard</a>
+      <a href="/v1/healthcheck">Healthcheck</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>/v1/users</h2>
+      <p>List users with simple pagination.</p>
+      <div class="controls">
+        <button id="users-prev">Previous</button>
+        <span id="users-page-label">Page: 1</span>
+        <button id="users-next">Next</button>
+      </div>
+      <pre id="users-output" class="json-output">Click a button to load users…</pre>
+    </section>
+
+    <section class="panel">
+      <h2>/v1/supports</h2>
+      <p>List supports with simple pagination.</p>
+      <div class="controls">
+        <button id="supports-prev">Previous</button>
+        <span id="supports-page-label">Page: 1</span>
+        <button id="supports-next">Next</button>
+      </div>
+      <pre id="supports-output" class="json-output">Click a button to load supports…</pre>
+    </section>
+
+    <section class="panel">
+      <h2>/v1/users/:id/page</h2>
+      <p>View a single user page by ID.</p>
+      <form id="user-page-form" class="inline-form">
+        <label for="user-id-input">User ID:</label>
+        <input id="user-id-input" name="userId" type="number" min="1" required />
+        <button type="submit">Load user page</button>
+      </form>
+      <pre id="user-page-output" class="json-output">Enter a user ID and submit…</pre>
+    </section>
+
+    <section class="panel">
+      <h2>/v1/supports/:id/page</h2>
+      <p>View a single support page by ID.</p>
+      <form id="support-page-form" class="inline-form">
+        <label for="support-id-input">Support ID:</label>
+        <input id="support-id-input" name="supportId" type="number" min="1" required />
+        <button type="submit">Load support page</button>
+      </form>
+      <pre id="support-page-output" class="json-output">Enter a support ID and submit…</pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Frontend is static HTML + CSS + JS fetching JSON from the existing API routes.</span>
+  </footer>
+
+  <script src="/ui/app.js" defer></script>
+</body>
+</html>
+
